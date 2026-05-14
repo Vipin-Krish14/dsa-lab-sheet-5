@@ -1,0 +1,358 @@
+#include <iostream>
+#include <stack>
+#include <deque>
+#include <cmath>
+using namespace std;
+
+// ------------------ STACK USING ARRAY ------------------
+class StackArray {
+    int arr[100];
+    int top;
+
+public:
+    StackArray() {
+        top = -1;
+    }
+
+    void push(int val) {
+        if (top == 99) {
+            cout << "Stack Overflow!\n";
+            return;
+        }
+        arr[++top] = val;
+        cout << val << " pushed into stack.\n";
+    }
+
+    void pop() {
+        if (top == -1) {
+            cout << "Stack Underflow!\n";
+            return;
+        }
+        cout << arr[top--] << " popped from stack.\n";
+    }
+
+    void display() {
+        if (top == -1) {
+            cout << "Stack is Empty!\n";
+            return;
+        }
+        cout << "Stack elements are: ";
+        for (int i = top; i >= 0; i--)
+            cout << arr[i] << " ";
+        cout << endl;
+    }
+};
+
+// ------------------ RECURSION (FACTORIAL) ------------------
+int factorial(int n) {
+    if (n == 0 || n == 1)
+        return 1;
+    return n * factorial(n - 1);
+}
+
+// ------------------ POLISH NOTATION (POSTFIX EVALUATION) ------------------
+int evaluatePostfix(string exp) {
+    stack<int> st;
+
+    for (int i = 0; i < exp.length(); i++) {
+        char ch = exp[i];
+
+        if (ch == ' ')
+            continue;
+
+        if (isdigit(ch)) {
+            st.push(ch - '0');
+        }
+        else {
+            int val2 = st.top(); st.pop();
+            int val1 = st.top(); st.pop();
+
+            switch (ch) {
+                case '+': st.push(val1 + val2); break;
+                case '-': st.push(val1 - val2); break;
+                case '*': st.push(val1 * val2); break;
+                case '/': st.push(val1 / val2); break;
+                case '^': st.push(pow(val1, val2)); break;
+            }
+        }
+    }
+    return st.top();
+}
+
+// ------------------ SIMPLE QUEUE ------------------
+class SimpleQueue {
+    int q[100];
+    int front, rear;
+
+public:
+    SimpleQueue() {
+        front = -1;
+        rear = -1;
+    }
+
+    void enqueue(int val) {
+        if (rear == 99) {
+            cout << "Queue Overflow!\n";
+            return;
+        }
+        if (front == -1) front = 0;
+        q[++rear] = val;
+        cout << val << " inserted in Queue.\n";
+    }
+
+    void dequeue() {
+        if (front == -1 || front > rear) {
+            cout << "Queue Underflow!\n";
+            return;
+        }
+        cout << q[front++] << " deleted from Queue.\n";
+    }
+
+    void display() {
+        if (front == -1 || front > rear) {
+            cout << "Queue is Empty!\n";
+            return;
+        }
+        cout << "Queue elements: ";
+        for (int i = front; i <= rear; i++)
+            cout << q[i] << " ";
+        cout << endl;
+    }
+};
+
+// ------------------ DEQUE IMPLEMENTATION ------------------
+class Dequeue {
+    deque<int> dq;
+
+public:
+    void insertFront(int val) {
+        dq.push_front(val);
+        cout << val << " inserted at Front.\n";
+    }
+
+    void insertRear(int val) {
+        dq.push_back(val);
+        cout << val << " inserted at Rear.\n";
+    }
+
+    void deleteFront() {
+        if (dq.empty()) {
+            cout << "Dequeue is Empty!\n";
+            return;
+        }
+        cout << dq.front() << " deleted from Front.\n";
+        dq.pop_front();
+    }
+
+    void deleteRear() {
+        if (dq.empty()) {
+            cout << "Dequeue is Empty!\n";
+            return;
+        }
+        cout << dq.back() << " deleted from Rear.\n";
+        dq.pop_back();
+    }
+
+    void display() {
+        if (dq.empty()) {
+            cout << "Dequeue is Empty!\n";
+            return;
+        }
+        cout << "Dequeue elements: ";
+        for (int x : dq)
+            cout << x << " ";
+        cout << endl;
+    }
+};
+
+// ------------------ MAIN PROGRAM ------------------
+int main() {
+    StackArray st;
+    SimpleQueue sq;
+    Dequeue dq;
+
+    int choice, val, typeChoice, opChoice;
+
+    while (true) {
+        cout << "\n========== MAIN MENU ==========\n";
+        cout << "1. Stack\n";
+        cout << "2. Queue\n";
+        cout << "3. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            while (true) {
+                cout << "\n------ STACK MENU ------\n";
+                cout << "1. Push\n";
+                cout << "2. Pop\n";
+                cout << "3. Display\n";
+                cout << "4. Show Recursion (Factorial)\n";
+                cout << "5. Polish Notation (Postfix Evaluation)\n";
+                cout << "6. Back to Main Menu\n";
+                cout << "Enter your choice: ";
+                cin >> opChoice;
+
+                if (opChoice == 1) {
+                    cout << "Enter value to push: ";
+                    cin >> val;
+                    st.push(val);
+                }
+                else if (opChoice == 2) {
+                    st.pop();
+                }
+                else if (opChoice == 3) {
+                    st.display();
+                }
+                else if (opChoice == 4) {
+                    int n;
+                    cout << "Enter number for factorial: ";
+                    cin >> n;
+                    cout << "Factorial of " << n << " is: " << factorial(n) << endl;
+                }
+                else if (opChoice == 5) {
+                    string exp;
+                    cout << "Enter postfix expression (single digit values): ";
+                    cin.ignore();
+                    getline(cin, exp);
+                    cout << "Result = " << evaluatePostfix(exp) << endl;
+                }
+                else if (opChoice == 6) {
+                    break;
+                }
+                else {
+                    cout << "Invalid Choice!\n";
+                }
+            }
+        }
+
+        else if (choice == 2) {
+            while (true) {
+                cout << "\n------ QUEUE MENU ------\n";
+                cout << "1. Simple Queue\n";
+                cout << "2. Dequeue (Input Restricted)\n";
+                cout << "3. Dequeue (Output Restricted)\n";
+                cout << "4. Back to Main Menu\n";
+                cout << "Enter your choice: ";
+                cin >> typeChoice;
+
+                if (typeChoice == 1) {
+                    while (true) {
+                        cout << "\n--- SIMPLE QUEUE ---\n";
+                        cout << "1. Enqueue\n";
+                        cout << "2. Dequeue\n";
+                        cout << "3. Display\n";
+                        cout << "4. Back\n";
+                        cout << "Enter choice: ";
+                        cin >> opChoice;
+
+                        if (opChoice == 1) {
+                            cout << "Enter value: ";
+                            cin >> val;
+                            sq.enqueue(val);
+                        }
+                        else if (opChoice == 2) {
+                            sq.dequeue();
+                        }
+                        else if (opChoice == 3) {
+                            sq.display();
+                        }
+                        else if (opChoice == 4) {
+                            break;
+                        }
+                        else {
+                            cout << "Invalid Choice!\n";
+                        }
+                    }
+                }
+
+                else if (typeChoice == 2) {
+                    while (true) {
+                        cout << "\n--- INPUT RESTRICTED DEQUEUE ---\n";
+                        cout << "1. Insert Rear Only\n";
+                        cout << "2. Delete Front\n";
+                        cout << "3. Delete Rear\n";
+                        cout << "4. Display\n";
+                        cout << "5. Back\n";
+                        cout << "Enter choice: ";
+                        cin >> opChoice;
+
+                        if (opChoice == 1) {
+                            cout << "Enter value: ";
+                            cin >> val;
+                            dq.insertRear(val);
+                        }
+                        else if (opChoice == 2) {
+                            dq.deleteFront();
+                        }
+                        else if (opChoice == 3) {
+                            dq.deleteRear();
+                        }
+                        else if (opChoice == 4) {
+                            dq.display();
+                        }
+                        else if (opChoice == 5) {
+                            break;
+                        }
+                        else {
+                            cout << "Invalid Choice!\n";
+                        }
+                    }
+                }
+
+                else if (typeChoice == 3) {
+                    while (true) {
+                        cout << "\n--- OUTPUT RESTRICTED DEQUEUE ---\n";
+                        cout << "1. Insert Front\n";
+                        cout << "2. Insert Rear\n";
+                        cout << "3. Delete Front Only\n";
+                        cout << "4. Display\n";
+                        cout << "5. Back\n";
+                        cout << "Enter choice: ";
+                        cin >> opChoice;
+
+                        if (opChoice == 1) {
+                            cout << "Enter value: ";
+                            cin >> val;
+                            dq.insertFront(val);
+                        }
+                        else if (opChoice == 2) {
+                            cout << "Enter value: ";
+                            cin >> val;
+                            dq.insertRear(val);
+                        }
+                        else if (opChoice == 3) {
+                            dq.deleteFront();
+                        }
+                        else if (opChoice == 4) {
+                            dq.display();
+                        }
+                        else if (opChoice == 5) {
+                            break;
+                        }
+                        else {
+                            cout << "Invalid Choice!\n";
+                        }
+                    }
+                }
+
+                else if (typeChoice == 4) {
+                    break;
+                }
+                else {
+                    cout << "Invalid Choice!\n";
+                }
+            }
+        }
+
+        else if (choice == 3) {
+            cout << "Exiting Program...\n";
+            break;
+        }
+        else {
+            cout << "Invalid Choice!\n";
+        }
+    }
+
+    return 0;
+}
